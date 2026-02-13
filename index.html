@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpha Bleed Tool</title>
+    <meta
+      name="description"
+      content="Fix transparent pixel bleeding in your images. Bulk upload and process multiple files at once."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Alpha Bleed Tool</h1>
+        <p>
+          Fix transparent pixel bleeding in your images. Upload one or many
+          files at once.
+        </p>
+      </header>
+
+      <div class="upload-zone" id="uploadZone">
+        <svg
+          class="upload-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <h2>Drop images here</h2>
+        <p>or click to browse</p>
+        <button
+          class="upload-btn"
+          onclick="document.getElementById('fileUpload').click()"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Choose Files
+        </button>
+        <input
+          id="fileUpload"
+          class="file-input"
+          type="file"
+          multiple
+          accept="image/*"
+          onchange="onUpload()"
+        />
+      </div>
+
+      <div class="status-bar" id="status"></div>
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="actions-bar" id="actionsBar" style="display: none">
+        <button class="btn-outline" onclick="downloadAll()">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download All
+        </button>
+      </div>
+
+      <div class="results-grid" id="results"></div>
+    </div>
+
+    <script src="js/lib.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
